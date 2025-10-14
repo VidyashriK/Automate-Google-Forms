@@ -70,65 +70,68 @@ public class TestCases extends Wrappers {
         ));
         msOption.click();
 
-        WebElement dateSection = driver.findElement(By.cssSelector(".M7eMe"));
-List<WebElement> dateInputs = dateSection.findElements(By.xpath(".//following::input[@class='whsOnd zHQkBf'][position()<=3]"));
 
-System.out.println("Num date fields: " + dateInputs.size());
-for (int i = 0; i < dateInputs.size(); i++) {
-    System.out.println("Field[" + i + "]: " + dateInputs.get(i).getAttribute("outerHTML"));
-}
-
-// Now robustly fill them
-if (dateInputs.size() >= 3) {
-    LocalDate dateMinus7 = LocalDate.now().minusDays(7);
-    String day = String.format("%02d", dateMinus7.getDayOfMonth());
-    String month = String.format("%02d", dateMinus7.getMonthValue());
-    String year = Integer.toString(dateMinus7.getYear());
-
-    dateInputs.get(0).click(); dateInputs.get(0).clear(); dateInputs.get(0).sendKeys(day);
-    dateInputs.get(1).click(); dateInputs.get(1).clear(); dateInputs.get(1).sendKeys(month);
-    dateInputs.get(2).click(); dateInputs.get(2).clear(); dateInputs.get(2).sendKeys(year);
-
-    // Print values for debug
-    for (int i = 0; i < 3; i++)
-        System.out.println("After entry field[" + i + "]: " + dateInputs.get(i).getAttribute("value"));
-} else {
-    // Sometimes year box is hidden: TAB to next after month
-    if (dateInputs.size() == 2) {
-        // Try simulating user: after typing month, press TAB, wait, then enter year
-        dateInputs.get(1).sendKeys(Keys.TAB);
-        try {Thread.sleep(500);
-} catch (InterruptedException e) {
-    e.printStackTrace(); // or handle exception as needed
-}
- // Give browser time to possibly reveal year field dynamically
-        // re-fetch inputs
-        dateInputs = dateSection.findElements(By.cssSelector("input.whsOnd"));
-        if (dateInputs.size() == 3) {
-            LocalDate dateMinus7 = LocalDate.now().minusDays(7);
-            String year = Integer.toString(dateMinus7.getYear());
-            dateInputs.get(2).click(); dateInputs.get(2).clear(); dateInputs.get(2).sendKeys(year);
-        }
-    } else {
-        System.out.println("Could not find all date fields!");
-    }
-}
+        // LocalDate dateMinus7 = LocalDate.now().minusDays(7);
+        // String day = String.format("%02d", dateMinus7.getDayOfMonth());
+        // String month = String.format("%02d", dateMinus7.getMonthValue());
+        // String year = Integer.toString(dateMinus7.getYear());
 
 
+        // List<WebElement> dateTimeFields = driver.findElements(By.cssSelector("input.whsOnd.zHQkBf"));
+
+        // for (WebElement field : dateTimeFields) {
+        //     String label = field.getAttribute("aria-label");
+        //     if (label != null) {
+        //         switch (label.trim().toLowerCase()) {
+        //             case "day":
+        //                 field.clear();
+        //                 field.sendKeys(day);
+        //                 break;
+        //             case "month":
+        //                 field.clear();
+        //                 field.sendKeys(month);
+        //                 break;
+        //             case "year":
+        //                 field.clear();
+        //                 field.sendKeys(year);
+        //                 break;
+        //             case "hour":
+        //                 field.clear();
+        //                 field.sendKeys("07");
+        //                 break;
+        //             case "minute":
+        //                 field.clear();
+        //                 field.sendKeys("30");
+        //                 break;
+        //             // Handle other time fields if present
+        //         }
+        //     }
+        // }
 
 
-// Fill Time inputs, typically shown as "Time label" and one input field after
-WebElement timeLabel = driver.findElement(By.xpath("//div[contains(text(),'What is the time right now?')]"));
-List<WebElement> timeInputs = timeLabel.findElements(By.xpath("following::input[@class='whsOnd zHQkBf']"));
+        WebElement dateContainer = driver.findElement(By.cssSelector("div.o7cIKf"));
+WebElement dateInput = dateContainer.findElement(By.tagName("input"));
 
-if (timeInputs.size() >= 2) {
-    timeInputs.get(0).clear(); timeInputs.get(0).sendKeys("07"); // hour
-    timeInputs.get(1).clear(); timeInputs.get(1).sendKeys("30"); // minute
-} else if (timeInputs.size() == 1) {
-    // If only hour field, set and leave minute blank
-    timeInputs.get(0).clear(); timeInputs.get(0).sendKeys("07"); // or use "07:30" if allowed
-}
+LocalDate dateMinus7 = LocalDate.now().minusDays(7);
+String formattedDate = String.format("%02d-%02d-%d", 
+    dateMinus7.getDayOfMonth(), 
+    dateMinus7.getMonthValue(), 
+    dateMinus7.getYear());
 
+dateInput.clear();
+dateInput.sendKeys(formattedDate);
+
+// TIME FIELD: div.ocBCTb (second image)
+WebElement timeContainer = driver.findElement(By.cssSelector("div.ocBCTb"));
+List<WebElement> timeInputs = timeContainer.findElements(By.tagName("input"));
+
+// Assuming the first input is hour, the second is minute (adjust if needed)
+timeInputs.get(0).clear();
+timeInputs.get(0).sendKeys("07"); // Hour
+
+timeInputs.get(1).clear();
+timeInputs.get(1).sendKeys("30");
+        
 
 
         WebElement submitButton = driver.findElement(By.xpath("//span[contains(text(),'Submit')]"));
