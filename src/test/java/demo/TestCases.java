@@ -71,66 +71,27 @@ public class TestCases extends Wrappers {
         msOption.click();
 
 
-        // LocalDate dateMinus7 = LocalDate.now().minusDays(7);
-        // String day = String.format("%02d", dateMinus7.getDayOfMonth());
-        // String month = String.format("%02d", dateMinus7.getMonthValue());
-        // String year = Integer.toString(dateMinus7.getYear());
-
-
-        // List<WebElement> dateTimeFields = driver.findElements(By.cssSelector("input.whsOnd.zHQkBf"));
-
-        // for (WebElement field : dateTimeFields) {
-        //     String label = field.getAttribute("aria-label");
-        //     if (label != null) {
-        //         switch (label.trim().toLowerCase()) {
-        //             case "day":
-        //                 field.clear();
-        //                 field.sendKeys(day);
-        //                 break;
-        //             case "month":
-        //                 field.clear();
-        //                 field.sendKeys(month);
-        //                 break;
-        //             case "year":
-        //                 field.clear();
-        //                 field.sendKeys(year);
-        //                 break;
-        //             case "hour":
-        //                 field.clear();
-        //                 field.sendKeys("07");
-        //                 break;
-        //             case "minute":
-        //                 field.clear();
-        //                 field.sendKeys("30");
-        //                 break;
-        //             // Handle other time fields if present
-        //         }
-        //     }
-        // }
-
-
         WebElement dateContainer = driver.findElement(By.cssSelector("div.o7cIKf"));
-WebElement dateInput = dateContainer.findElement(By.tagName("input"));
+        WebElement dateInput = dateContainer.findElement(By.tagName("input"));
 
-LocalDate dateMinus7 = LocalDate.now().minusDays(7);
-String formattedDate = String.format("%02d-%02d-%d", 
-    dateMinus7.getDayOfMonth(), 
-    dateMinus7.getMonthValue(), 
-    dateMinus7.getYear());
+        LocalDate dateMinus7 = LocalDate.now().minusDays(7);
+        String formattedDate = String.format("%02d-%02d-%d", 
+        dateMinus7.getDayOfMonth(), 
+        dateMinus7.getMonthValue(), 
+        dateMinus7.getYear());
 
-dateInput.clear();
-dateInput.sendKeys(formattedDate);
+        dateInput.clear();
+        dateInput.sendKeys(formattedDate);
 
-// TIME FIELD: div.ocBCTb (second image)
-WebElement timeContainer = driver.findElement(By.cssSelector("div.ocBCTb"));
-List<WebElement> timeInputs = timeContainer.findElements(By.tagName("input"));
+        WebElement timeContainer = driver.findElement(By.cssSelector("div.ocBCTb"));
+        List<WebElement> timeInputs = timeContainer.findElements(By.tagName("input"));
 
-// Assuming the first input is hour, the second is minute (adjust if needed)
-timeInputs.get(0).clear();
-timeInputs.get(0).sendKeys("07"); // Hour
 
-timeInputs.get(1).clear();
-timeInputs.get(1).sendKeys("30");
+        timeInputs.get(0).clear();
+        timeInputs.get(0).sendKeys("07"); 
+
+        timeInputs.get(1).clear();
+        timeInputs.get(1).sendKeys("30");
         
 
 
