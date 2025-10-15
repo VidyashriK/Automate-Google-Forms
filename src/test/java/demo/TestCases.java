@@ -103,6 +103,9 @@ public class TestCases extends Wrappers {
         submitButton.click();
 
         driver.findElement(By.xpath("//div[contains(text(),'response') or contains(text(),'Thanks for your response, Automation Wizard!')]"));
+        
+        Assert.assertTrue(driver.getPageSource().contains("Thanks for your response"), "Form submission confirmation not found!");
+
     }
 
     @BeforeTest
