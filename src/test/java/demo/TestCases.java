@@ -33,7 +33,7 @@ public class TestCases extends Wrappers {
     @Test
     public void testCase01() {
         driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
-        System.out.println("Navigated to Google Form");
+        System.out.print("Navigated to Google Form");
         driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -46,16 +46,16 @@ public class TestCases extends Wrappers {
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", nameField);
 
         nameField.sendKeys("Crio Learner");
-        System.out.println("Entered name: Crio Learner");
+        System.out.print("Entered name: Crio Learner");
 
         long epoch = System.currentTimeMillis();
         WebElement whyAutomation = driver.findElement(By.xpath("//textarea[@aria-label='Your answer']"));
         whyAutomation.sendKeys("I want to be the best QA Engineer!" + epoch);
-        System.out.println("Entered reason: I want to be the best QA Engineer!");
+        System.out.print("Entered reason: I want to be the best QA Engineer!");
 
         WebElement experience = driver.findElement(By.xpath("//label[contains(@class,'docssharedWizToggleLabeledContainer') and .='0 - 2']"));
         experience.click();
-        System.out.println("Selected experience level and tools");
+        System.out.print("Selected experience level and tools");
 
         WebElement learnedInCrio1 = driver.findElement(By.xpath("//div[@role='checkbox' and @aria-label='Java']"));
         learnedInCrio1.click();
