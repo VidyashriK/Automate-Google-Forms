@@ -28,12 +28,14 @@ public class TestCases extends Wrappers {
     @Test
 public void testCase01() throws InterruptedException {
 
+    // Launching the browser and opening Google Form
     driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
         driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
             System.out.println("Navigated to the google form");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
+        // Filling out all required fields in the form
         WebElement nameField = wait.until(
             ExpectedConditions.elementToBeClickable(By.cssSelector("input.whsOnd.zHQkBf"))
         );
@@ -105,6 +107,7 @@ public void testCase01() throws InterruptedException {
 
         //driver.findElement(By.xpath("//div[contains(text(),'response') or contains(text(),'Thanks for your response, Automation Wizard!')]"));
 
+        // Verifying successful submission message
         System.out.println("Read the text at the end of submission");
         WebElement confirmationText = wait.until(
             ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(),'response') or contains(text(),'Thanks for your response, Automation Wizard!')]"))
