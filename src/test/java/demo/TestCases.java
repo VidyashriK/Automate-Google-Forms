@@ -27,36 +27,93 @@ public class TestCases extends Wrappers {
 
     @Test
 public void testCase01() throws InterruptedException {
-    System.out.println("Navigated to the google form");
+
     driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
-    Thread.sleep(1000); // Sleep added for Crio check
+        driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+            System.out.println("Navigated to the google form");
 
-    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-    System.out.println("Typed name into input box");
-    WebElement nameField = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("input.whsOnd.zHQkBf")));
-    nameField.sendKeys("Crio Learner");
+        WebElement nameField = wait.until(
+            ExpectedConditions.elementToBeClickable(By.cssSelector("input.whsOnd.zHQkBf"))
+        );
 
-    System.out.println("Typed phrase into input box");
-    WebElement whyAutomation = driver.findElement(By.xpath("//textarea[@aria-label='Your answer']"));
-    whyAutomation.sendKeys("Automation testing using Selenium!");
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", nameField);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", nameField);
 
-    System.out.println("Clicked on Experience box");
-    WebElement experience = driver.findElement(By.xpath("//label[contains(@class,'docssharedWizToggleLabeledContainer') and .='0 - 2']"));
-    experience.click();
+        nameField.sendKeys("Crio Learner");
+        System.out.println("Typed name into input box");
 
-    System.out.println("Chose any of the Tools you are experienced in");
-    WebElement learnedInCrio1 = driver.findElement(By.xpath("//div[@role='checkbox' and @aria-label='Java']"));
-    learnedInCrio1.click();
+        long epoch = System.currentTimeMillis();
+        WebElement whyAutomation = driver.findElement(By.xpath("//textarea[@aria-label='Your answer']"));
+        whyAutomation.sendKeys("I want to be the best QA Engineer!" + epoch);
+        System.out.println("Typed phrase into input box");
 
-    System.out.println("Chose how to be addressed option");
-    WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(
-            By.xpath("//div[@role='listbox' or @aria-haspopup='listbox']")));
-    dropdown.click();
+        WebElement experience = driver.findElement(By.xpath("//label[contains(@class,'docssharedWizToggleLabeledContainer') and .='0 - 2']"));
+        experience.click();
+        System.out.println("Clicked on Experience box");
 
-    System.out.println("Entered correct time into time input");
-    // Continue rest of your logic...
-}
+        System.out.println("Chose any of the Tools you are experienced in");
+        WebElement learnedInCrio1 = driver.findElement(By.xpath("//div[@role='checkbox' and @aria-label='Java']"));
+        learnedInCrio1.click();
+        WebElement learnedInCrio2 = driver.findElement(By.xpath("//div[@role='checkbox' and @aria-label='Selenium']"));
+        learnedInCrio2.click();
+        WebElement learnedInCrio3 = driver.findElement(By.xpath("//div[@role='checkbox' and @aria-label='TestNG']"));
+        learnedInCrio3.click();
+
+        WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(
+        By.xpath("//div[@role='listbox' or @aria-haspopup='listbox']")
+        ));
+        dropdown.click();
+
+        System.out.println("Chose how to be addressed option");
+
+        WebElement msOption = wait.until(ExpectedConditions.elementToBeClickable(
+        By.xpath("//div[@role='option' or contains(@class,'vRMGwf')][.//span[text()='Ms']]")
+        ));
+        msOption.click();
+
+
+        WebElement dateContainer = driver.findElement(By.cssSelector("div.o7cIKf"));
+        WebElement dateInput = dateContainer.findElement(By.tagName("input"));
+
+        LocalDate dateMinus7 = LocalDate.now().minusDays(7);
+        String formattedDate = String.format("%02d-%02d-%d", 
+        dateMinus7.getDayOfMonth(), 
+        dateMinus7.getMonthValue(), 
+        dateMinus7.getYear());
+
+        dateInput.clear();
+        dateInput.sendKeys(formattedDate);
+
+        WebElement timeContainer = driver.findElement(By.cssSelector("div.ocBCTb"));
+        List<WebElement> timeInputs = timeContainer.findElements(By.tagName("input"));
+
+
+        timeInputs.get(0).clear();
+        timeInputs.get(0).sendKeys("07"); 
+
+        timeInputs.get(1).clear();
+        timeInputs.get(1).sendKeys("30");
+
+        System.out.println("Entered correct time into time input");
+
+        System.out.println("Submitting the form");
+
+        WebElement submitButton = driver.findElement(By.xpath("//span[contains(text(),'Submit')]"));
+        submitButton.click();
+
+        //driver.findElement(By.xpath("//div[contains(text(),'response') or contains(text(),'Thanks for your response, Automation Wizard!')]"));
+
+        System.out.println("Read the text at the end of submission");
+        WebElement confirmationText = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(),'response') or contains(text(),'Thanks for your response, Automation Wizard!')]"))
+        );
+        String actualText = confirmationText.getText();
+        System.out.println("Confirmation message: " + actualText);
+
+        Assert.assertTrue(actualText.contains("response has been recorded"), "Form submission failed");
+    }
 
 
     @BeforeTest
