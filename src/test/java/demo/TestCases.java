@@ -49,13 +49,13 @@ public void testCase01() throws InterruptedException {
     System.out.println("Clicked on Experience box");
 
     // Step 5: Select checkboxes for tools known
-    System.out.println("Selected tools checkboxes");
     WebElement learnedInCrio1 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Java']")));
     learnedInCrio1.click();
     WebElement learnedInCrio2 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Selenium']")));
     learnedInCrio2.click();
     WebElement learnedInCrio3 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='TestNG']")));
     learnedInCrio3.click();
+    System.out.println("Selected tools checkboxes");
 
     // Step 6: Select title from dropdown
     WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='listbox']")));
@@ -71,7 +71,7 @@ public void testCase01() throws InterruptedException {
     LocalDate dateMinus7 = LocalDate.now().minusDays(7);
     String formattedDate = String.format("%02d-%02d-%d", dateMinus7.getDayOfMonth(), dateMinus7.getMonthValue(), dateMinus7.getYear());
     dateInput.clear();
-    dateInput.sendKeys(formattedDate); // Enter 7 days prior date
+    dateInput.sendKeys(formattedDate);
 
     WebElement timeContainer = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.ocBCTb")));
     List<WebElement> timeInputs = timeContainer.findElements(By.tagName("input"));
@@ -88,6 +88,7 @@ public void testCase01() throws InterruptedException {
 
     System.out.println("Form submitted successfully");
 }
+
 
     @BeforeTest
     public void startBrowser() {
