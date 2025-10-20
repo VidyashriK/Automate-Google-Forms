@@ -48,12 +48,14 @@ public void testCase01() throws InterruptedException {
 
         // Fill in the "Why Automation" text area
         long epoch = System.currentTimeMillis();
-        WebElement whyAutomation = driver.findElement(By.xpath("//textarea[@aria-label='Your answer']"));
+        // WebElement whyAutomation = driver.findElement(By.xpath("//textarea[@aria-label='Your answer']"));
+        WebElement whyAutomation = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//textarea[@aria-label='Your answer']")));
         whyAutomation.sendKeys("I want to be the best QA Engineer!" + epoch);
         System.out.println("Typed phrase into input box");
 
         // Select experience radio button
-        WebElement experience = driver.findElement(By.xpath("//label[contains(@class,'docssharedWizToggleLabeledContainer') and .='0 - 2']"));
+        // WebElement experience = driver.findElement(By.xpath("//label[contains(@class,'docssharedWizToggleLabeledContainer') and .='0 - 2']"));
+        WebElement experience = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//label[contains(@class,'docssharedWizToggleLabeledContainer') and .='0 - 2']")));
         experience.click();
         System.out.println("Clicked on Experience box");
 
