@@ -112,7 +112,12 @@ public void testCase01() throws InterruptedException {
         String actualText = confirmationText.getText();
         System.out.println("Confirmation message: " + actualText);
 
-        Assert.assertTrue(actualText.contains("response has been recorded"), "Form submission failed");
+        Assert.assertTrue(
+    actualText.contains("Thanks for your response, Automation Wizard!"),
+    "Form submission failed"
+);
+
+        System.out.println("Form submitted successfully");
     }
 
 
