@@ -28,30 +28,30 @@ public class TestCases extends Wrappers {
    @Test
 public void testCase01() throws InterruptedException {
 
-    // Step 1: Navigate to Google Form
+    // Navigate to Google Form
     driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
     System.out.println("Navigated to the Google form");
 
     WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-    // Step 2: Fill in the Name input field
+    // Wait until Name field is clickable and fill in
     WebElement nameField = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("input.whsOnd.zHQkBf")));
     ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", nameField);
     nameField.sendKeys("Crio Learner");
     System.out.println("Typed name into input box");
 
-    // Step 3: Fill in the "Why Automation" text area
     long epoch = System.currentTimeMillis();
+    // Fill in the reason for automation
     WebElement whyAutomation = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//textarea[@aria-label='Your answer']")));
     whyAutomation.sendKeys("I want to be the best QA Engineer!" + epoch);
     System.out.println("Typed phrase into input box");
 
-    // Step 4: Select experience radio button
+    // Click experience radio button
     WebElement experience = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//label[contains(@class,'docssharedWizToggleLabeledContainer') and .='0 - 2']")));
     experience.click();
     System.out.println("Clicked on Experience box");
 
-    // Step 5: Select tools checkboxes
+    // Select tools checkboxes
     System.out.println("Selected tools checkboxes");
     WebElement learnedInCrio1 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Java']")));
     learnedInCrio1.click();
@@ -60,7 +60,7 @@ public void testCase01() throws InterruptedException {
     WebElement learnedInCrio3 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='TestNG']")));
     learnedInCrio3.click();
 
-    // Step 6: Select title from dropdown
+    // Select title from dropdown
     WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='listbox']")));
     dropdown.click();
     Thread.sleep(500);
@@ -68,7 +68,7 @@ public void testCase01() throws InterruptedException {
     msOption.click();
     System.out.println("Selected title");
 
-    // Step 7: Enter date and time
+    // Enter date and time
     WebElement dateContainer = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.o7cIKf")));
     WebElement dateInput = dateContainer.findElement(By.tagName("input"));
     LocalDate dateMinus7 = LocalDate.now().minusDays(7);
@@ -81,7 +81,7 @@ public void testCase01() throws InterruptedException {
     timeInputs.get(0).click(); timeInputs.get(0).clear(); timeInputs.get(0).sendKeys("7");
     timeInputs.get(1).click(); timeInputs.get(1).clear(); timeInputs.get(1).sendKeys("30");
 
-    // Step 8: Submit form and verify confirmation message
+    // Submit form and verify confirmation message
     WebElement submitButton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[contains(text(),'Submit')]")));
     submitButton.click();
     WebElement confirmationText = wait.until(ExpectedConditions.visibilityOfElementLocated(
