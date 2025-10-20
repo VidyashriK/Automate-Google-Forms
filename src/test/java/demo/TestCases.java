@@ -21,33 +21,50 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 public class TestCases {
     ChromeDriver driver;
 
+    // Setup Chrome browser before running any test
+    @BeforeTest
+    public void startBrowser() {
+        WebDriverManager.chromedriver().setup();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--remote-allow-origins=*");
+        driver = new ChromeDriver(options);
+        driver.manage().window().maximize();
+    }
+
+    // Close the browser after completing the test
+    @AfterTest
+    public void endTest() {
+        driver.quit();
+    }
+
+    // Test to fill and submit the Google Form successfully
     @Test
     public void testCase01() throws InterruptedException {
 
-        // Open the Google Form URL in Chrome
+        // Open the Google Form URL in the browser
         driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
         System.out.println("Navigated to the Google form");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        // Wait until the Name field is clickable and enter the user's name
+        // Enter the user's name into the Name input field
         WebElement nameField = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("input.whsOnd.zHQkBf")));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", nameField);
         nameField.sendKeys("Crio Learner");
         System.out.println("Typed name into input box");
 
-        // Fill in the 'Why Automation' text area with a unique answer including timestamp
+        // Enter answer in 'Why Automation' text area with unique timestamp
         long epoch = System.currentTimeMillis();
         WebElement whyAutomation = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//textarea[@aria-label='Your answer']")));
         whyAutomation.sendKeys("I want to be the best QA Engineer!" + epoch);
         System.out.println("Typed phrase into input box");
 
-        // Select the radio button corresponding to 0-2 years of experience
+        // Select experience radio button (0-2 years)
         WebElement experience = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//label[contains(@class,'docssharedWizToggleLabeledContainer') and .='0 - 2']")));
         experience.click();
         System.out.println("Clicked on Experience box");
 
-        // Select multiple checkboxes for tools known (Java, Selenium, TestNG)
+        // Select checkboxes for tools known (Java, Selenium, TestNG)
         WebElement learnedInCrio1 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Java']")));
         learnedInCrio1.click();
         WebElement learnedInCrio2 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Selenium']")));
@@ -56,7 +73,7 @@ public class TestCases {
         learnedInCrio3.click();
         System.out.println("Selected tools checkboxes");
 
-        // Choose the correct title from the dropdown list
+        // Select the title from the dropdown list
         WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='listbox']")));
         dropdown.click();
         Thread.sleep(500); // Small pause to ensure dropdown is visible
@@ -64,7 +81,7 @@ public class TestCases {
         msOption.click();
         System.out.println("Selected title");
 
-        // Fill in date and time fields with correct values
+        // Enter date and time fields with correct values
         WebElement dateContainer = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.o7cIKf")));
         WebElement dateInput = dateContainer.findElement(By.tagName("input"));
         LocalDate dateMinus7 = LocalDate.now().minusDays(7);
@@ -81,7 +98,7 @@ public class TestCases {
         timeInputs.get(1).clear();
         timeInputs.get(1).sendKeys("30"); // Minutes
 
-        // Submit the form and verify that the confirmation message appears
+        // Click submit and verify that the confirmation message appears
         WebElement submitButton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[contains(text(),'Submit')]")));
         submitButton.click();
         WebElement confirmationText = wait.until(ExpectedConditions.visibilityOfElementLocated(
@@ -90,19 +107,5 @@ public class TestCases {
         Assert.assertTrue(actualText.contains("Thanks for your response, Automation Wizard!"), "Form submission failed");
 
         System.out.println("Form submitted successfully");
-    }
-
-    @BeforeTest
-    public void startBrowser() {
-        WebDriverManager.chromedriver().setup();
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--remote-allow-origins=*");
-        driver = new ChromeDriver(options);
-        driver.manage().window().maximize();
-    }
-
-    @AfterTest
-    public void endTest() {
-        driver.quit();
     }
 }
