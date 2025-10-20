@@ -11,7 +11,6 @@ import org.testng.Assert;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-import org.openqa.selenium.chrome.ChromeDriverService;
 
 import java.time.Duration;
 import java.time.LocalDate;
@@ -22,7 +21,7 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 public class TestCases {
     ChromeDriver driver;
 
-    // Setup Chrome browser before running any test
+    // Setup the Chrome browser before running tests
     @BeforeTest
     public void startBrowser() {
         WebDriverManager.chromedriver().setup();
@@ -32,7 +31,7 @@ public class TestCases {
         driver.manage().window().maximize();
     }
 
-    // Close the browser after completing the test
+    // Close the browser after tests complete
     @AfterTest
     public void endTest() {
         driver.quit();
@@ -54,7 +53,7 @@ public class TestCases {
         nameField.sendKeys("Crio Learner");
         System.out.println("Typed name into input box");
 
-        // Enter answer in 'Why Automation' text area with unique timestamp
+        // Fill in 'Why Automation' text area with unique timestamp
         long epoch = System.currentTimeMillis();
         WebElement whyAutomation = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//textarea[@aria-label='Your answer']")));
         whyAutomation.sendKeys("I want to be the best QA Engineer!" + epoch);
@@ -74,15 +73,15 @@ public class TestCases {
         learnedInCrio3.click();
         System.out.println("Selected tools checkboxes");
 
-        // Select the title from the dropdown list
+        // Select title from dropdown
         WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='listbox']")));
         dropdown.click();
-        Thread.sleep(500); // Small pause to ensure dropdown is visible
+        Thread.sleep(500); // Ensure dropdown is visible
         WebElement msOption = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='option']//span[text()='Ms']")));
         msOption.click();
         System.out.println("Selected title");
 
-        // Enter date and time fields with correct values
+        // Enter date and time
         WebElement dateContainer = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.o7cIKf")));
         WebElement dateInput = dateContainer.findElement(By.tagName("input"));
         LocalDate dateMinus7 = LocalDate.now().minusDays(7);
@@ -99,7 +98,7 @@ public class TestCases {
         timeInputs.get(1).clear();
         timeInputs.get(1).sendKeys("30"); // Minutes
 
-        // Click submit and verify that the confirmation message appears
+        // Submit the form and verify confirmation
         WebElement submitButton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[contains(text(),'Submit')]")));
         submitButton.click();
         WebElement confirmationText = wait.until(ExpectedConditions.visibilityOfElementLocated(
