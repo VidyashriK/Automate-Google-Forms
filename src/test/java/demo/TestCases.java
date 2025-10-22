@@ -1,9 +1,5 @@
 package demo;
 
-// Test Case: Automate Google Form Submission
-// Author: Crio Learner
-// Description: This script automates filling out and submitting a sample Google Form.
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -27,7 +23,6 @@ public class TestCases {
 
     @BeforeTest
     public void startBrowser() {
-        // Launch Chrome browser
         WebDriverManager.chromedriver().setup();
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--remote-allow-origins=*");
@@ -37,7 +32,6 @@ public class TestCases {
 
     @AfterTest
     public void endTest() {
-        // Close the browser
         driver.quit();
     }
 
@@ -58,23 +52,23 @@ public class TestCases {
 
         // Step 3: Enter reason for learning automation
         long epoch = System.currentTimeMillis();
-        WebElement whyAutomation = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//textarea[@aria-label='Your answer']")));
-        whyAutomation.sendKeys("I want to be the best QA Engineer! " + epoch);
+        WebElement reasonBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//textarea[@aria-label='Your answer']")));
+        reasonBox.sendKeys("I want to be the best QA Engineer! " + epoch);
         System.out.println("Typed phrase into input box");
 
         // Step 4: Select experience level
-        WebElement experience = wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//label[contains(@class,'docssharedWizToggleLabeledContainer') and .='0 - 2']")));
-        experience.click();
+        WebElement expBox = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//label[contains(.,'0 - 2')]")));
+        expBox.click();
         System.out.println("Clicked on Experience box");
 
         // Step 5: Select tools known
-        WebElement javaCheckbox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Java']")));
-        javaCheckbox.click();
-        WebElement seleniumCheckbox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Selenium']")));
-        seleniumCheckbox.click();
-        WebElement testngCheckbox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='TestNG']")));
-        testngCheckbox.click();
+        WebElement javaBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Java']")));
+        javaBox.click();
+        WebElement seleniumBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Selenium']")));
+        seleniumBox.click();
+        WebElement testngBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='TestNG']")));
+        testngBox.click();
         System.out.println("Chose any of the Tools you are experienced in");
 
         // Step 6: Select title
@@ -86,12 +80,11 @@ public class TestCases {
         System.out.println("Chose how to be addressed option");
 
         // Step 7: Enter date and time
-        WebElement dateContainer = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.o7cIKf")));
-        WebElement dateInput = dateContainer.findElement(By.tagName("input"));
+        WebElement dateField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.o7cIKf input")));
         LocalDate dateMinus7 = LocalDate.now().minusDays(7);
         String formattedDate = String.format("%02d-%02d-%d", dateMinus7.getDayOfMonth(), dateMinus7.getMonthValue(), dateMinus7.getYear());
-        dateInput.clear();
-        dateInput.sendKeys(formattedDate);
+        dateField.clear();
+        dateField.sendKeys(formattedDate);
 
         WebElement timeContainer = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.ocBCTb")));
         List<WebElement> timeInputs = timeContainer.findElements(By.tagName("input"));
@@ -105,7 +98,7 @@ public class TestCases {
 
         // Step 9: Verify confirmation text
         WebElement confirmationText = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//div[contains(text(),'response') or contains(text(),'Thanks for your response, Automation Wizard!')]")));
+                By.xpath("//div[contains(text(),'Thanks for your response, Automation Wizard!')]")));
         String actualText = confirmationText.getText();
         Assert.assertTrue(actualText.contains("Thanks for your response, Automation Wizard!"), "Form submission failed");
         System.out.println("Read the text at the end of submission");
