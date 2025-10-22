@@ -38,51 +38,52 @@ public class TestCases {
     @Test
     public void testCase01() throws InterruptedException {
 
-        // Open the Google Form page
-        // Fill the name field
-        // Fill the 'Why Automation' text area
-
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-
-        // Navigate to Google Form
+        // Step 1: Open the Google Form page
         driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
         System.out.println("Navigated to the Google form");
 
-        // Enter name into input field
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        // Step 2: Enter name into input field
         WebElement nameField = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("input.whsOnd.zHQkBf")));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", nameField);
         nameField.sendKeys("Crio Learner");
         System.out.println("Typed name into input box");
 
-        // Enter answer in 'Why Automation' text area with unique value
+        // Step 3: Enter text in 'Why Automation' field
         long epoch = System.currentTimeMillis();
         WebElement whyAutomation = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//textarea[@aria-label='Your answer']")));
         whyAutomation.sendKeys("I want to be the best QA Engineer!" + epoch);
         System.out.println("Typed phrase into input box");
 
-        // Select experience radio button
-        WebElement experience = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//label[contains(@class,'docssharedWizToggleLabeledContainer') and .='0 - 2']")));
+        // Step 4: Select experience radio button
+        WebElement experience = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//label[contains(@class,'docssharedWizToggleLabeledContainer') and .='0 - 2']")));
         experience.click();
         System.out.println("Clicked on Experience box");
 
-        // Select checkboxes for tools known
-        WebElement learnedInCrio1 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Java']")));
+        // Step 5: Select checkboxes for tools known
+        WebElement learnedInCrio1 = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[@role='checkbox' and @aria-label='Java']")));
         learnedInCrio1.click();
-        WebElement learnedInCrio2 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Selenium']")));
+        WebElement learnedInCrio2 = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[@role='checkbox' and @aria-label='Selenium']")));
         learnedInCrio2.click();
-        WebElement learnedInCrio3 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='TestNG']")));
+        WebElement learnedInCrio3 = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[@role='checkbox' and @aria-label='TestNG']")));
         learnedInCrio3.click();
         System.out.println("Selected tools checkboxes");
 
-        // Select title from dropdown
+        // Step 6: Select title from dropdown
         WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='listbox']")));
         dropdown.click();
         Thread.sleep(500);
-        WebElement msOption = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='option']//span[text()='Ms']")));
+        WebElement msOption = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[@role='option']//span[text()='Ms']")));
         msOption.click();
         System.out.println("Selected title");
 
-        // Enter date and time values
+        // Step 7: Enter date and time values
         WebElement dateContainer = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.o7cIKf")));
         WebElement dateInput = dateContainer.findElement(By.tagName("input"));
         LocalDate dateMinus7 = LocalDate.now().minusDays(7);
@@ -99,8 +100,9 @@ public class TestCases {
         timeInputs.get(1).clear();
         timeInputs.get(1).sendKeys("30"); // Minutes
 
-        // Submit the form and verify confirmation
-        WebElement submitButton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[contains(text(),'Submit')]")));
+        // Step 8: Submit the form and verify confirmation
+        WebElement submitButton = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//span[contains(text(),'Submit')]")));
         submitButton.click();
         WebElement confirmationText = wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.xpath("//div[contains(text(),'response') or contains(text(),'Thanks for your response, Automation Wizard!')]")));
