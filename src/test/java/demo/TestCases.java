@@ -23,6 +23,7 @@ public class TestCases {
 
     @BeforeTest
     public void startBrowser() {
+        // Setup Chrome browser using WebDriverManager
         WebDriverManager.chromedriver().setup();
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--remote-allow-origins=*");
@@ -32,17 +33,17 @@ public class TestCases {
 
     @AfterTest
     public void endTest() {
+        // Close the browser after all tests are completed
         driver.quit();
     }
 
     @Test
     public void testCase01() throws InterruptedException {
 
+        // Create an explicit wait to handle dynamic elements
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
         // Step 1: Navigate to the Google Form
-        // dxcvhf
-        // hjgdyhjd
         driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
         System.out.println("Navigated to the google form");
 
@@ -52,7 +53,7 @@ public class TestCases {
         nameField.sendKeys("Crio Learner");
         System.out.println("Typed name into input box");
 
-        // Step 3: Enter reason for learning automation
+        // Step 3: Enter reason for learning automation with unique timestamp
         long epoch = System.currentTimeMillis();
         WebElement reasonBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//textarea[@aria-label='Your answer']")));
         reasonBox.sendKeys("I want to be the best QA Engineer! " + epoch);
@@ -64,7 +65,7 @@ public class TestCases {
         expBox.click();
         System.out.println("Clicked on Experience box");
 
-        // Step 5: Select tools known
+        // Step 5: Select multiple tools known
         WebElement javaBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Java']")));
         javaBox.click();
         WebElement seleniumBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='checkbox' and @aria-label='Selenium']")));
@@ -73,7 +74,7 @@ public class TestCases {
         testngBox.click();
         System.out.println("Chose any of the Tools you are experienced in");
 
-        // Step 6: Select title
+        // Step 6: Choose how to be addressed from dropdown
         WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='listbox']")));
         dropdown.click();
         Thread.sleep(500);
@@ -81,7 +82,7 @@ public class TestCases {
         msOption.click();
         System.out.println("Chose how to be addressed option");
 
-        // Step 7: Enter date and time
+        // Step 7: Enter date (7 days before today) and time
         WebElement dateField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.o7cIKf input")));
         LocalDate dateMinus7 = LocalDate.now().minusDays(7);
         String formattedDate = String.format("%02d-%02d-%d", dateMinus7.getDayOfMonth(), dateMinus7.getMonthValue(), dateMinus7.getYear());
@@ -94,11 +95,10 @@ public class TestCases {
         timeInputs.get(1).sendKeys("30");
         System.out.println("Entered correct time into time input");
 
-        // Step 8: Submit form
+        // Step 8: Submit the form and verify confirmation message
         WebElement submitButton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[contains(text(),'Submit')]")));
         submitButton.click();
 
-        // Step 9: Verify confirmation text
         WebElement confirmationText = wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.xpath("//div[contains(text(),'Thanks for your response, Automation Wizard!')]")));
         String actualText = confirmationText.getText();
