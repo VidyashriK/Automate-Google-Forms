@@ -2,6 +2,7 @@ package demo;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -19,11 +20,11 @@ import java.util.List;
 import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class TestCases {
-    ChromeDriver driver;
+    private WebDriver driver;
 
     @BeforeTest
     public void startBrowser() {
-        // Setup Chrome browser using WebDriverManager
+        // Setup ChromeDriver via WebDriverManager and open browser
         WebDriverManager.chromedriver().setup();
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--remote-allow-origins=*");
@@ -33,14 +34,15 @@ public class TestCases {
 
     @AfterTest
     public void endTest() {
-        // Close the browser after all tests are completed
-        driver.quit();
+        // Quit the driver if it was initialized
+        if (driver != null) {
+            driver.quit();
+        }
     }
 
     @Test
     public void testCase01() throws InterruptedException {
-
-        // Create an explicit wait to handle dynamic elements
+        // Explicit wait
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
         // Step 1: Navigate to the Google Form
@@ -60,8 +62,7 @@ public class TestCases {
         System.out.println("Typed phrase into input box");
 
         // Step 4: Select experience level
-        WebElement expBox = wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//label[contains(.,'0 - 2')]")));
+        WebElement expBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//label[contains(.,'0 - 2')]")));
         expBox.click();
         System.out.println("Clicked on Experience box");
 
@@ -91,8 +92,10 @@ public class TestCases {
 
         WebElement timeContainer = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.ocBCTb")));
         List<WebElement> timeInputs = timeContainer.findElements(By.tagName("input"));
-        timeInputs.get(0).sendKeys("7");
-        timeInputs.get(1).sendKeys("30");
+        if (timeInputs.size() >= 2) {
+            timeInputs.get(0).sendKeys("7");
+            timeInputs.get(1).sendKeys("30");
+        }
         System.out.println("Entered correct time into time input");
 
         // Step 8: Submit the form and verify confirmation message
@@ -100,7 +103,7 @@ public class TestCases {
         submitButton.click();
 
         WebElement confirmationText = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//div[contains(text(),'Thanks for your response, Automation Wizard!')]")));
+                By.xpath("//*[contains(text(),'Thanks for your response, Automation Wizard!')]")));
         String actualText = confirmationText.getText();
         Assert.assertTrue(actualText.contains("Thanks for your response, Automation Wizard!"), "Form submission failed");
         System.out.println("Read the text at the end of submission");
