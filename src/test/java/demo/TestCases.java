@@ -37,14 +37,14 @@ public class TestCases {
 
     @Test
     public void testCase01() throws InterruptedException {
-        // Create an explicit wait object for synchronization
+        // Create an explicit wait object for synchronization   // <-- COMMENT 1
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        // Step 1: Navigate to the Google Form URL
+        // Step 1: Navigate to the Google Form URL               // <-- COMMENT 2
         driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
         System.out.println("Navigated to the google form");
 
-        // Step 2: Fill name and reason fields in the form
+        // Step 2: Fill name and reason fields                   // <-- COMMENT 3
         WebElement nameField = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("input.whsOnd.zHQkBf")));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", nameField);
         nameField.sendKeys("Crio Learner");
