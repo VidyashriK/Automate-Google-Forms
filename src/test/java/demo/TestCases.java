@@ -37,11 +37,10 @@ public class TestCases {
 
     @Test
     public void testCase01() throws InterruptedException {
-        // abc
+        // The following test automates Google Form filling for assessment validation.
+        // It interacts with input fields, dropdowns, checkboxes, and validates the submission.
+        // Proper waits ensure reliable execution across dynamic form elements.
 
-        // xyz
-
-        //abc
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
         // Step 1: Navigate to the Google Form URL               // <-- COMMENT 2
