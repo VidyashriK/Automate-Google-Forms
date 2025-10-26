@@ -37,10 +37,11 @@ public class TestCases {
 
     @Test
     public void testCase01() throws InterruptedException {
-        /*
-      Create an explicit wait object for synchronization.
-      This helps with dynamic elements that need time to load.
-    */
+        // abc
+
+        // xyz
+
+        //abc
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
         // Step 1: Navigate to the Google Form URL               // <-- COMMENT 2
