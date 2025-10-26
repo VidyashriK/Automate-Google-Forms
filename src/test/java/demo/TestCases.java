@@ -37,22 +37,20 @@ public class TestCases {
 
     @Test
     public void testCase01() throws InterruptedException {
-        // The following test automates Google Form filling for assessment validation.
-        // It interacts with input fields, dropdowns, checkboxes, and validates the submission.
-        // Proper waits ensure reliable execution across dynamic form elements.
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        // Step 1: Navigate to the Google Form URL               // <-- COMMENT 2
+        // Navigating to "Google Form" URL
         driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
         System.out.println("Navigated to the google form");
 
-        // Step 2: Fill name and reason fields                   // <-- COMMENT 3
+        // Filling in the Name input
         WebElement nameField = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("input.whsOnd.zHQkBf")));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", nameField);
         nameField.sendKeys("Crio Learner");
         System.out.println("Typed name into input box");
 
+        // Step 2: Filling in the Reason input with unique text
         long epoch = System.currentTimeMillis();
         WebElement reasonBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//textarea[@aria-label='Your answer']")));
         reasonBox.sendKeys("I want to be the best QA Engineer! " + epoch);
