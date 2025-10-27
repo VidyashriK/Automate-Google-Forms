@@ -38,25 +38,26 @@ public class TestCases {
     @Test
     public void testCase01() throws InterruptedException {
 
+        // Create an explicit wait for synchronization
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        // Navigating to "Google Form" URL
+        // Navigate to Google Form URL
         driver.get("https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
         System.out.println("Navigated to the google form");
 
-        // Filling in the Name input
+        // Fill the name input box
         WebElement nameField = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("input.whsOnd.zHQkBf")));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", nameField);
         nameField.sendKeys("Crio Learner");
         System.out.println("Typed name into input box");
 
-        // Step 2: Filling in the Reason input with unique text
+        // Fill the reason textarea with unique text
         long epoch = System.currentTimeMillis();
         WebElement reasonBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//textarea[@aria-label='Your answer']")));
         reasonBox.sendKeys("I want to be the best QA Engineer! " + epoch);
         System.out.println("Typed phrase into input box");
 
-        // Step 3: Select experience level and tools known
+        // Select experience and tools
         WebElement expBox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//label[contains(.,'0 - 2')]")));
         expBox.click();
         System.out.println("Clicked on Experience box");
@@ -69,7 +70,7 @@ public class TestCases {
         testngBox.click();
         System.out.println("Chose any of the Tools you are experienced in");
 
-        // Step 4: Select title from dropdown
+        // Select title from dropdown
         WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@role='listbox']")));
         dropdown.click();
         Thread.sleep(500);
@@ -77,7 +78,7 @@ public class TestCases {
         msOption.click();
         System.out.println("Chose how to be addressed option");
 
-        // Step 5: Enter date (7 days before today) and time
+        // Enter date and time
         WebElement dateField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.o7cIKf input")));
         LocalDate dateMinus7 = LocalDate.now().minusDays(7);
         String formattedDate = String.format("%02d-%02d-%d", dateMinus7.getDayOfMonth(), dateMinus7.getMonthValue(), dateMinus7.getYear());
@@ -90,7 +91,7 @@ public class TestCases {
         timeInputs.get(1).sendKeys("30");
         System.out.println("Entered correct time into time input");
 
-        // Step 6: Submit form and verify confirmation text
+        // Submit the form and verify confirmation message
         WebElement submitButton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[contains(text(),'Submit')]")));
         submitButton.click();
 
