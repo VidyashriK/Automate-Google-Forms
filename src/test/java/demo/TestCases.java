@@ -29,6 +29,7 @@ public class TestCases {
         ChromeOptions options = new ChromeOptions();
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
+        System.out.println("Browser started");
     }
 
     @AfterTest
